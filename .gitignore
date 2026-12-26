@@ -1,0 +1,14 @@
+# build output
+bin/
+obj/
+node_modules/
+
+# local logs and backups
+*.log
+*.bak-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

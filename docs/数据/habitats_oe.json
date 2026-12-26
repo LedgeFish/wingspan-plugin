@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "expansion": "oe",
+  "birdSlots": 5,
+  "totalSlots": 6,
+
+  "globalRules": {
+    "refreshButtonWhenSingleFood": true,
+    "note": "投食器只剩一种食物时出现「重置投食器」按钮，自主决定是否刷新。"
+  },
+
+  "fieldNotes": {
+    "playCost": "出牌付几个蛋；-1 表示该槽位不能放鸟",
+    "canPlay": "该槽位能否打出鸟类卡",
+    "refresh": "该槽位的刷新能力（字符串，空=无）。大洋洲可用资源换刷新",
+    "swap": "资源交换能力（字符串，空=无）。含 / 表示可选支付（如 1卡/1食 = 二选一）",
+    "swapCount": "该槽位可执行的交换次数（默认 1）",
+    "nectarCost": "出牌额外要付几个花蜜（大洋洲专属出牌花费计数，基础 0）——待查字段后填",
+    "base": "该槽位的基础获取额度；实际额度 = base + swap 换来的数量"
+  },
+
+  "runtimeFields": {
+    "spentNectar": {
+      "class": "SpentNectarIconsUI",
+      "instance": "HabitatsGUI_HUD",
+      "fields": {
+        "forest": "forestSpentNectar",
+        "grass": "grasslandSpentNectar",
+        "wetland": "wetlandSpentNectar"
+      },
+      "valuePath": "value._value",
+      "note": "字符串形式的花蜜花费计数，空字符串=0。仅当启用了 OE 时才读取。"
+    },
+    "myNectar": {
+      "owner": "Player._pf",
+      "field": "_nectar",
+      "note": "ObscuredInt：key ^ hidden"
+    },
+    "birdsInRow": {
+      "owner": "Player",
+      "fields": { "forest": "_hf", "grass": "_hg", "wetland": "_hw" },
+      "inner": "Birds"
+    }
+  },
+
+  "habitats": {
+    "forest": {
+      "nameZh": "森林",
+      "resource": "food",
+      "slots": [
+        { "col": 1, "playCost": 0,  "canPlay": true,  "refresh": "", "swap": "", "swapCount": 1, "nectarCost": null, "base": 1 },
+        { "col": 2, "playCost": 1,  "canPlay": true,  "refresh": "1食换自动刷新投食器", "swap": "1卡换1食", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 3, "playCost": 1,  "canPlay": true,  "refresh": "", "swap": "1卡换1食", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 4, "playCost": 2,  "canPlay": true,  "refresh": "1食换自动刷新投食器", "swap": "1卡换1食", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 5, "playCost": 2,  "canPlay": true,  "refresh": "", "swap": "1卡换1食", "swapCount": 1, "nectarCost": null, "base": 3 },
+        { "col": 6, "playCost": -1, "canPlay": false, "refresh": "", "swap": "", "swapCount": 0, "nectarCost": null, "base": 4 }
+      ]
+    },
+
+    "grass": {
+      "nameZh": "草原",
+      "resource": "egg",
+      "slots": [
+        { "col": 1, "playCost": 0,  "canPlay": true,  "refresh": "", "swap": "1卡/1食换1蛋", "swapCount": 1, "nectarCost": null, "base": 1 },
+        { "col": 2, "playCost": 1,  "canPlay": true,  "refresh": "", "swap": "", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 3, "playCost": 1,  "canPlay": true,  "refresh": "", "swap": "1卡/1食换1蛋", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 4, "playCost": 2,  "canPlay": true,  "refresh": "", "swap": "1卡/1食换1蛋", "swapCount": 2, "nectarCost": null, "base": 2 },
+        { "col": 5, "playCost": 2,  "canPlay": true,  "refresh": "", "swap": "1卡/1食换1蛋", "swapCount": 1, "nectarCost": null, "base": 3 },
+        { "col": 6, "playCost": -1, "canPlay": false, "refresh": "", "swap": "", "swapCount": 0, "nectarCost": null, "base": 4 }
+      ]
+    },
+
+    "wetland": {
+      "nameZh": "湿地",
+      "resource": "card",
+      "slots": [
+        { "col": 1, "playCost": 0,  "canPlay": true,  "refresh": "", "swap": "1蛋/1蜜换1卡", "swapCount": 1, "nectarCost": null, "base": 1 },
+        { "col": 2, "playCost": 1,  "canPlay": true,  "refresh": "1食换自动刷新托盘", "swap": "", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 3, "playCost": 1,  "canPlay": true,  "refresh": "", "swap": "1蛋/1蜜换1卡", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 4, "playCost": 2,  "canPlay": true,  "refresh": "1食换自动刷新托盘", "swap": "1蛋/1蜜换1卡", "swapCount": 1, "nectarCost": null, "base": 2 },
+        { "col": 5, "playCost": 2,  "canPlay": true,  "refresh": "", "swap": "1蛋/1蜜换1卡", "swapCount": 1, "nectarCost": null, "base": 3 },
+        { "col": 6, "playCost": -1, "canPlay": false, "refresh": "", "swap": "1蛋/1蜜换1卡", "swapCount": 1, "nectarCost": null, "base": 4 }
+      ]
+    }
+  }
+}
